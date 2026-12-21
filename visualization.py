@@ -59,9 +59,9 @@ def plot_process(
     configure_style()
     fig, axes = plt.subplots(3, 1, figsize=(8.4, 6.8), sharex=True)
     panels = [
-        ("Q_m3s", "Discharge, Q (m$^3$/s)", "q", "Breach discharge"),
-        ("B_m", "Breach width, B (m)", "b", "Bottom width $B_{\\mathrm{bot}}$"),
-        ("hb_m", "Breach depth, $h_b$ (m)", "h", "Breach depth $h_b$"),
+        ("Q_m3s", "Discharge, Q (m³/s)", "q", "Breach discharge, Q"),
+        ("B_m", "Breach width, B (m)", "b", "Bottom width, B_bot"),
+        ("hb_m", "Breach depth, hb (m)", "h", "Breach depth, hb"),
     ]
 
     if scenario_results and "low" in scenario_results and "high" in scenario_results:
@@ -92,7 +92,7 @@ def plot_process(
                 color=COLORS["b_top"],
                 lw=1.4,
                 ls="--",
-                label="Top width $B_{\\mathrm{top}}$",
+                label="Top width, B_top",
             )
         ax.set_ylabel(ylabel, fontsize=10.5)
         ax.legend(frameon=False, fontsize=8.8, loc="upper left")
@@ -102,7 +102,7 @@ def plot_process(
     x_offset = -98 if summary["Tp"] > 0.72 * t_max else 14
     axes[0].scatter([summary["Tp"]], [summary["Qp"]], s=40, color="#111111", zorder=5)
     axes[0].annotate(
-        f"Qp = {summary['Qp']:.2f} m$^3$/s\nTp = {summary['Tp']:.0f} s",
+        f"Qp = {summary['Qp']:.2f} m³/s\nTp = {summary['Tp']:.0f} s",
         xy=(summary["Tp"], summary["Qp"]),
         xytext=(x_offset, -14),
         textcoords="offset points",
@@ -140,7 +140,7 @@ def plot_longitudinal_and_cross(result: dict[str, object], time_s: float):
     wet = water_z > z + 0.01
     if np.any(wet):
         ax1.fill_between(x, z, water_z, where=wet, color=COLORS["water"], alpha=0.28, linewidth=0)
-        ax1.plot(x, water_z, color=COLORS["water"], lw=1.6, label="Water surface $Z_s(x,t)$")
+        ax1.plot(x, water_z, color=COLORS["water"], lw=1.6, label="Water surface Z_s(x, t)")
     ax1.plot(x, initial_z, color="#7A6047", lw=1.5, ls="--", label="Initial embankment")
     ax1.plot(x, z, color=COLORS["bank"], lw=2.2, label=f"Bed profile (t = {float(state['time_s']):.0f} s)")
     if bed_floor > 0.01:
