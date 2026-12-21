@@ -1,44 +1,44 @@
-# Cohesive Breach Rapid Assessment Streamlit Prototype
+# Quasi-One-Dimensional Cohesive Breach Rapid Assessment App
 
-This folder contains a deployable Streamlit prototype for the SCI paper's field-oriented rapid assessment framework.
+Interactive Streamlit web application accompanying the *Journal of Hydrology* article:
 
-The app uses the mechanism-decoupled cohesive breach model as the numerical kernel. It does not use the thesis PE-XGBoost intelligent model.
+> **A quasi-one-dimensional model of breach evolution caused by overtopping of cohesive embankments**
 
-## Main functions
+This web prototype executes the exact unified quasi-one-dimensional numerical solver (`breach_solver.py`, Eqs. 1–19) used for the manuscript's field calibration, independent dam-breach transfer checks, and global sensitivity analysis.
 
-- Required boundary inputs: levee/dam height, crest width, initial breach width and notch depth, upstream water level, reservoir area, available water volume and inflow.
-- Descriptor-based parameter assignment: soil type, erosion-resistance class, surface condition and observed sidewall-collapse evidence.
-- Optional advanced overrides for `Kd`, `Klat`, `tau_c`, Manning `n`, `lambda_h` and `Fscrit`.
-- Outputs: `Qp`, `Tp`, `Q(t)`, `B(t)`, `hb(t)`, current stage label, instantaneous 3D breach geometry, longitudinal profile, transverse cross-section and predicted final geometry.
-- Low/baseline/high scenarios for high-priority uncertainty sources identified from the Morris screening.
+## Features
 
-`Tp` denotes the elapsed time from the onset of overtopping simulation to the peak breach discharge.
+- **Three built-in paper benchmark presets**:
+  1. `3.2 m Field Test (Calibration Baseline)`
+  2. `NHRI#F2 Dam (9.7 m, Floor-Constrained)` (Zhong et al., 2019; zero-refit transfer)
+  3. `Laurel Run Dam (12.8 m, Unconstrained)` (Wahl, 1998; zero-refit transfer)
+- **Custom field rapid assessment mode**: qualitative site descriptors (`soil type`, `erosion-resistance class`, `surface condition`, `sidewall-collapse evidence`) mapped onto physically bounded cohesive-soil parameters.
+- **W05 dominant-parameter scenario envelopes**: `low / baseline / high` scenarios perturbing the four highest-priority uncertainty controls (`c_sat`, `k_col`, `K_d`, `C_h`).
+- **Interactive outputs & downloads**: discharge/width/depth hydrographs, instantaneous longitudinal profile with free water surface, transverse trapezoidal cross-section, reconstructed 3D breach geometry, CSV time series, and reproducible `BreachConfig` JSON export.
 
-## Files for Streamlit deployment
+## Files Required for Streamlit Community Cloud
 
-- `app.py`
-- `breach_model.py`
-- `parameter_library.py`
-- `visualization.py`
+- `app.py` (main entry point)
+- `breach_solver.py` (unified quasi-1D solver)
+- `breach_model.py` (UI state adapter & 3D surface reconstruction)
+- `parameter_library.py` (paper presets, descriptor mapping & scenario generator)
+- `visualization.py` (scientific plotting utilities)
+- `.streamlit/config.toml` (light academic theme)
 - `requirements.txt`
 - `runtime.txt`
 
-## Local run
+## Local Run
 
 ```bash
 pip install -r requirements.txt
 streamlit run app.py
 ```
 
-## Streamlit Community Cloud
+## Streamlit Community Cloud Deployment
 
-Upload this folder to a GitHub repository and set the main file path to:
+1. Push the files listed above to a GitHub repository.
+2. In Streamlit Community Cloud, connect the repository and set the main file path to `app.py`.
 
-```text
-app.py
-```
+## Scientific Positioning
 
-## Scientific positioning
-
-This app is intended for preliminary field screening and scenario comparison. The 3D breach shape is reconstructed from model state variables and should not be interpreted as a measured DEM or a high-resolution morphodynamic simulation.
-
+This web prototype is designed for preliminary field screening, rapid scenario comparison, and interactive exploration of the paper's benchmark cases. The 3D breach shape is reconstructed from quasi-1D state variables and should not be interpreted as a measured DEM or a full 3D morphodynamic simulation.
