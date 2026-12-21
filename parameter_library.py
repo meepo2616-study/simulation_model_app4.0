@@ -10,8 +10,8 @@ from breach_solver import BreachConfig
 
 PAPER_PRESETS: dict[str, dict[str, object]] = {
     "3.2 m Field Test (Calibration Baseline)": {
-        "description": "3.2 m compacted cohesive embankment field overtopping test (Section 3.1; Path B locked baseline).",
-        "reference": "Obs. Qp = 14.36 m3/s (smoothed), B_final = 6.89 m, drawdown = 0.84 m",
+        "description": "3.2 m compacted cohesive embankment overtopping field test (Section 3.1 baseline).",
+        "reference": "Obs. Qp = 14.36 m³/s (smoothed), B_final = 6.89 m, drawdown = 0.84 m",
         "config": dict(
             dam_height=3.2,
             crest_width=3.0,
@@ -275,9 +275,9 @@ def parameter_table(cfg: BreachConfig) -> pd.DataFrame:
     rows = []
     for key, (label, unit) in PARAMETER_META.items():
         if key in HIGH_PRIORITY_KEYS:
-            priority = "High (W05 dominant)"
+            priority = "High (dominant, Sec. 3.3)"
         elif key in SECONDARY_KEYS:
-            priority = "Secondary (W05 tested)"
+            priority = "Secondary (tested, Sec. 3.3)"
         else:
             priority = "Fixed / structural"
         rows.append({
