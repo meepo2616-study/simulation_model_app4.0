@@ -1,4 +1,4 @@
-"""Paper benchmark presets, R2 field descriptor mapping, and W05 scenario generator."""
+"""Paper benchmark presets, field descriptor mapping, and rapid-assessment scenario generator."""
 from __future__ import annotations
 
 from dataclasses import asdict
@@ -50,7 +50,7 @@ PAPER_PRESETS: dict[str, dict[str, object]] = {
         ),
     },
     "NHRI#F2 Dam (9.7 m, Floor-Constrained)": {
-        "description": "9.7 m homogeneous cohesive dam breach test with non-erodible floor at 5.6 m (Table S4; zero-refit transfer).",
+        "description": "9.7 m homogeneous cohesive dam breach test with non-erodible floor at 5.6 m (Table S5; four calibrated coefficients transferred unchanged with published Kd).",
         "reference": "Reported Qp = 42.3 m3/s, B_ave = 10.35 m, hb = 4.1 m (Zhong et al., 2019)",
         "config": dict(
             dam_height=9.7,
@@ -90,7 +90,7 @@ PAPER_PRESETS: dict[str, dict[str, object]] = {
         ),
     },
     "Laurel Run Dam (12.8 m, Unconstrained)": {
-        "description": "12.8 m Laurel Run earthfill dam overtopping failure (1977, Table S5; zero-refit transfer).",
+        "description": "12.8 m Laurel Run earthfill dam overtopping failure (1977, Table S7; four calibrated coefficients transferred unchanged, baseline Kd assumed).",
         "reference": "Reported slope-area Qp = 1,050 m3/s (1.6 km downstream), B_ave = 35.1 m (Wahl, 1998)",
         "config": dict(
             dam_height=12.8,
