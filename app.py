@@ -28,7 +28,7 @@ from visualization import (
 
 
 st.set_page_config(
-    page_title="CohesiveBreach-1D v2.0 — Quasi-1D Breach Assessment",
+    page_title="CohesiveBreach-1D v2.1 — Quasi-1D Breach Assessment",
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -499,7 +499,7 @@ st.markdown(
       <div class="win-titlebar">
         <div class="win-title-left">
           <span class="win-app-icon"></span>
-          <span>CohesiveBreach-1D v2.0 — Quasi-One-Dimensional Cohesive Embankment Breach Assessment</span>
+          <span>CohesiveBreach-1D v2.1 — Quasi-One-Dimensional Cohesive Embankment Breach Assessment</span>
         </div>
         <div class="win-controls">
           <span class="win-btn">_</span>
@@ -690,7 +690,7 @@ st.markdown(
       <div class="win-status-pane"><b>Status:</b> Converged (CFL max = {summary['max_cfl']:.3f})</div>
       <div class="win-status-pane">Grid: dx = {base_cfg.dx:.2f} m, dt = {base_cfg.dt:.2f} s</div>
       <div class="win-status-pane">Final: B_bot = {summary['B_final']:.2f} m, hb = {summary['hb_final']:.2f} m</div>
-      <div class="win-status-pane">Archive: doi:10.5281/zenodo.25469317</div>
+      <div class="win-status-pane">Archive: doi:10.5281/zenodo.25575167</div>
     </div>
     """,
     unsafe_allow_html=True,
